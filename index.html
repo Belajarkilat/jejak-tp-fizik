@@ -1110,6 +1110,7 @@ body.zon-murid{color:var(--tinta)}
 <script src="muzik.js?v=2"></script>
 <script src="akses.js?v=1"></script>
 <script src="konfig.js?v=20260927"></script>
+<script src="kel-masuk.js?v=1"></script>
 
 <div id="flash" aria-hidden="true"></div>
 
@@ -2317,7 +2318,7 @@ function renderKodKelas(){
   bd.innerHTML='<div class="sambut">'+
     '<img class="logo" src="ikon.svg" alt="">'+
     '<h2>Jom mula jejak Fizik!</h2>'+
-    '<p>Masukkan kod kelas yang cikgu beri.</p></div>';
+    '<p>'+(untukKeluarga()?'Buka pautan Anak NaikGred yang ibu bapa hantar melalui WhatsApp, atau masukkan kod kelas.':'Masukkan kod kelas yang cikgu beri.')+'</p></div>';
   var t=el("div","tengah");
   var inp=el("input","kodkelas"); inp.type="text"; inp.id="kodKelasInp";
   inp.maxLength=9; inp.placeholder="ABC123"; inp.autocomplete="off";
@@ -2440,7 +2441,7 @@ function renderPin(){
   var no=S.noPilih, nm=namaMurid(KM.id,no);
   var p=panelMula("Hai, "+namaPendek(KM.id,no)+"!", KM.nama);
   var bd=el("div","panel-bd");
-  bd.appendChild(el("p","qnote","Masukkan PIN 4 nombor yang cikgu beri kepada awak.")).style.textAlign="center";
+  bd.appendChild(el("p","qnote",(untukKeluarga()?"Masukkan PIN 4 nombor yang ibu bapa beri kepada awak.":"Masukkan PIN 4 nombor yang cikgu beri kepada awak."))).style.textAlign="center";
   var papar=el("div","pinpapar"); papar.setAttribute("aria-live","polite");
   var msg=el("p","ralat",""); msg.hidden=true; msg.style.textAlign="center";
   var sibuk=false;
@@ -2632,6 +2633,7 @@ function lukisLaluan(n,lulus){
 function renderPeta(){
   if(S.latihan&&!S.namaMain) return renderNamaBebas();
   var st=$("stage"); st.innerHTML="";
+  if(window.ngKelBar&&!S.latihan&&KM&&S.no){ var nkb=ngKelBar(S.no); if(nkb) st.appendChild(nkb); }
   var tunggu=menungguCikgu();
   var d=duniaBab();
   var siap=0, i;
@@ -4456,7 +4458,9 @@ function urutBab(a,b){
   var x=/^f(\d)b(\d+)$/.exec(a), y=/^f(\d)b(\d+)$/.exec(b);
   return (+x[1]-+y[1])||(+x[2]-+y[2]);
 }
+function urlAnak(kod,no,pin){ return KEL.kod?location.origin+"/?kel="+KEL.kod+"&m="+encodeURIComponent(no)+"&p="+pin:urlPeribadi(kod,no,pin); }
 function muatKeluarga(){
+  if(!KEL.kod&&!KEL.kodMinta&&SB&&SESI){ KEL.kodMinta=true; SB.rpc("kel_kod_saya").then(function(r){ if(r&&r.data){ KEL.kod=r.data; segarGuru(); } }); }
   if(!SB||!SESI||!KELAS_GURU.length||KEL.sibuk) return Promise.resolve();
   KEL.sibuk=true;
   var k=KELAS_GURU[0].id;
@@ -4527,7 +4531,7 @@ function kadAnak(k,m){
   bd.appendChild(el("div","kel-nombor",
     '<span><b>'+r.baris.length+'</b>bab dicuba</span><span><b>'+(r.purata!=null?r.purata+"%":"–")+'</b>purata markah</span>'));
   var tindak, nm=esc(namaPendek(k.id,m.no));
-  if(!r.baris.length) tindak="Beri "+nm+" pautan dan PIN di bawah, kemudian minta dia mula dengan Bab 1.";
+  if(!r.baris.length) tindak="Tekan <b>Hantar pautan</b> di bawah untuk menghantar pautan kepada "+nm+" melalui WhatsApp. Satu pautan membuka semua subjek.";
   else if(r.lemah.length) tindak="Minggu ini, minta "+nm+" ulang <b>"+esc(labelBab(r.lemah[0].bab))+"</b> (kini "+r.lemah[0].markah+"%).";
   else tindak="Semua bab yang dicuba sudah mencapai 60% ke atas. Minta "+nm+" teruskan ke bab seterusnya.";
   bd.appendChild(el("p","kel-tindak","<b>Satu tindakan:</b> "+tindak));
@@ -4535,7 +4539,7 @@ function kadAnak(k,m){
   if(lb&&!lbBuka) bd.appendChild(el("p","note","Bab ini memerlukan langganan keluarga. Langgan di bawah untuk membukanya."));
   if(lbBuka){
     var bl=el("a","btn sm kel-wa"); bl.target="_blank"; bl.rel="noopener"; bl.textContent="Hantar bab ini kepada "+namaPendek(k.id,m.no)+" melalui WhatsApp";
-    bl.href="https://wa.me/?text="+encodeURIComponent(namaPendek(k.id,m.no)+", tolong ulang "+labelBab(r.lemah[0].bab)+" dalam Anak NaikGred Fizik. Tekan pautan ini: "+urlPeribadi(k.kod,m.no,pin)+"&bab="+r.lemah[0].bab);
+    bl.href="https://wa.me/?text="+encodeURIComponent(namaPendek(k.id,m.no)+", tolong ulang "+labelBab(r.lemah[0].bab)+" dalam Anak NaikGred Fizik. Tekan pautan ini: "+urlAnak(k.kod,m.no,pin)+"&bab="+r.lemah[0].bab);
     bd.appendChild(bl);
   }
   if(r.lemah.length){
@@ -4549,13 +4553,12 @@ function kadAnak(k,m){
     bd.appendChild(dt);
   }
   var pt=el("div","kel-pautan");
-  pt.appendChild(el("p","note","Kod kelas <b>"+esc(k.kod)+"</b> · PIN <b>"+esc(pin)+"</b>"));
   var ba=el("div","actions");
   var bs=el("button","btn ghost sm"); bs.type="button"; bs.textContent="Salin pautan anak";
-  bs.onclick=function(){ salin(urlPeribadi(k.kod,m.no,pin),bs); };
+  bs.onclick=function(){ salin(urlAnak(k.kod,m.no,pin),bs); };
   /* Kebanyakan ibu bapa menghantar pautan kepada anak melalui WhatsApp */
-  var bw=el("a","btn sm"); bw.textContent="Hantar pautan ke WhatsApp"; bw.target="_blank"; bw.rel="noopener";
-  bw.href="https://wa.me/?text="+encodeURIComponent("Pautan Anak NaikGred Fizik untuk "+nama+". Tekan pautan ini untuk terus bermain: "+urlPeribadi(k.kod,m.no,pin));
+  var bw=el("a","btn kel-wa-utama"); bw.textContent="Hantar pautan ke WhatsApp"; bw.target="_blank"; bw.rel="noopener";
+  bw.href="https://wa.me/?text="+encodeURIComponent("Pautan Anak NaikGred untuk "+nama+". Satu pautan untuk semua subjek. Tekan untuk terus bermain: "+urlAnak(k.kod,m.no,pin));
   var bp=el("button","kel-padam"); bp.type="button"; bp.textContent="Padam anak";
   bp.onclick=function(){
     if(!confirm("Padam "+nama+" daripada senarai? Rekod bermainnya tidak akan dipaparkan lagi.")) return;
@@ -4563,7 +4566,7 @@ function kadAnak(k,m){
     simpanSenaraiAnak(senaraiAnakKini().filter(function(x){ return x.no!==m.no; }))
       .then(function(){ renderCikgu(); }).catch(function(e){ bp.disabled=false; alert(pesanRalat(e)); });
   };
-  ba.appendChild(bw); ba.appendChild(bs); pt.appendChild(ba); pt.appendChild(bp); bd.appendChild(pt);
+  pt.appendChild(bw); var lg=el("details","kel-lagi"); lg.appendChild(el("summary",null,"Pilihan lain")); ba.appendChild(bs); lg.appendChild(ba); lg.appendChild(el("p","note","Masuk secara manual: kod kelas <b>"+esc(k.kod)+"</b> · PIN <b>"+esc(pin)+"</b>")); lg.appendChild(bp); pt.appendChild(lg); bd.appendChild(pt);
   return c;
 }
 function borangAnak(){
@@ -4603,9 +4606,9 @@ function kadLangganKeluarga(){
   var awal=Date.now()<new Date("2027-01-01T00:00:00+08:00").getTime();
   bd.appendChild(el("h3",null,"Buka semua bab"));
   bd.appendChild(el("p","note","Akaun percuma: seorang anak, Bab 1 setiap tingkatan. "+(awal?"Harga <i>Early Bird</i> RM32 setahun sehingga 31 Dis 2026, dikunci setiap tahun selagi langganan tidak terputus. Mulai 1 Januari 2027, harga biasa RM59 setahun. ":"RM59 setahun. ")+
-    "Satu langganan keluarga membuka <b>Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi</b> untuk sehingga 5 anak. Bayar di Anak NaikGred Sains menggunakan e-mel yang sama, kemudian muat semula halaman ini."));
+    "Satu langganan keluarga membuka <b>Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi</b> untuk sehingga 5 anak. Tekan butang di bawah untuk membayar di Anak NaikGred Sains, tanpa log masuk semula."));
   var a=el("div","actions");
-  var b=el("a","btn"); b.href="https://jejaktpsains.naikgred.com/?keluarga=1"; b.textContent=awal?"Langgan RM32 setahun":"Langgan RM59 setahun";
+  var b=el("a","btn"); b.href="https://jejaktpsains.naikgred.com/?keluarga=1"; b.setAttribute("data-kel","1"); b.textContent=awal?"Langgan RM32 setahun":"Langgan RM59 setahun";
   a.appendChild(b); bd.appendChild(a);
   if(bayarOnline()) bd.appendChild(pautanBayarManual("keluarga"));
   return p;
@@ -4621,7 +4624,7 @@ function pilihSubjekKeluarga(){
     n.appendChild(a);
   });
   w.appendChild(n);
-  w.appendChild(el("p","note","Satu akaun untuk ketujuh-tujuh subjek. Anak dan PIN yang sama digunakan dalam setiap subjek; tambah atau padam anak di mana-mana subjek sahaja."));
+  w.appendChild(el("p","note","Satu akaun untuk ketujuh-tujuh subjek. Tekan subjek untuk melihat kemajuan anak dalam subjek itu, tanpa log masuk semula. Anak yang ditambah di sini muncul dalam semua subjek."));
   return w;
 }
 function paneKeluarga(ak){
