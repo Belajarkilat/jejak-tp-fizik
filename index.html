@@ -1103,6 +1103,7 @@ body.zon-murid{color:var(--tinta)}
 (function(){
   var I=window.BAB_INDEKS||{}, id="f4b1";
   try{ var t=localStorage.getItem("jm-bab"); if(t&&I[t]) id=t; }catch(e){}
+  try{ var q=new URL(location.href).searchParams.get("bab"); if(q&&I[q]) id=q; }catch(e){}   /* pautan terus ?bab= pada kunjungan pertama */
   var h=""; if(I[id]&&I[id].widget) h+='<script src="widget-'+id+'.js?v=1"><\/script>';
   document.write(h+'<script src="bank-'+id+'.js?v=1"><\/script>');
 })();
