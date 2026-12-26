@@ -240,6 +240,20 @@ footer .ng-logo.gelap{display:none}
 <script src="https://naikgred.com/aset/analitik.js" defer></script>
 <!-- schema NaikGred -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://naikgred.com/#org", "name": "NaikGred", "url": "https://naikgred.com/", "logo": "https://naikgred.com/aset/apple-touch-icon.png", "sameAs": ["https://www.facebook.com/NaikGred", "https://www.instagram.com/naikgred/"]}, {"@type": "SoftwareApplication", "name": "Jejak TP Fizik", "url": "https://jejaktpfizik.naikgred.com/landing.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": "ms", "description": "Permainan pentaksiran bilik darjah Fizik KSSM Tingkatan 4 dan 5 dengan graf, rajah sinar dan pengiraan. Murid menjawab soalan mengikut bab, dan guru memperoleh cadangan TP secara automatik tanpa perlu mengisi borang satu demi satu. Termasuk 49 bab dan 2,646 soalan.", "image": "https://jejaktpfizik.naikgred.com/og-jejak-fizik.jpg", "publisher": {"@id": "https://naikgred.com/#org"}, "audience": {"@type": "EducationalAudience", "educationalRole": "teacher"}, "offers": {"@type": "Offer", "price": "23.00", "priceCurrency": "MYR", "priceValidUntil": "2026-12-31", "availability": "https://schema.org/InStock", "url": "https://jejaktpfizik.naikgred.com/landing.html"}}]}</script>
+<style id="gaya-ringkas">
+.lipat{margin-top:20px}
+.lipat .wrap{padding-inline:0}
+.lipat[open]>summary{margin-bottom:20px}
+.lipat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;border:2px solid var(--line2,#C9BFEF);border-radius:16px;background:var(--surface,#fff);font:700 17px "Baloo 2",sans-serif}
+.lipat>summary::-webkit-details-marker{display:none}
+.lipat>summary::after{content:"+";font-size:26px;line-height:1;color:#5423DB}
+.lipat[open]>summary::after{content:"\2212"}
+.lipat>summary:focus-visible{outline:3px solid #6C35FF;outline-offset:2px}
+.wrap.lipat-luar{padding-block:12px}
+.lede b{color:var(--ink)}
+.hero h1 mark{white-space:nowrap}
+@media(max-width:760px){.hero .contoh{display:none}.wrap.hero{padding-bottom:24px}.harga-sec{padding-top:24px}}
+</style>
 </head>
 <body>
 
@@ -272,6 +286,56 @@ footer .ng-logo.gelap{display:none}
   </div>
 </div>
 
+
+<div class="wrap harga-sec" id="harga">
+  <h2>Harga</h2>
+  <p class="narrow" style="margin-top:10px;color:var(--ink2)">Cuba secara percuma. Bayar hanya apabila guru yakin produk ini berbaloi.</p>
+  <p class="perintis-jalur"><b>Harga <i>Early Bird</i> (untuk pelanggan awal) sehingga 31 Dis 2026.</b> Langgan sebelum tarikh ini dan harga RM23 dikunci setiap tahun, selagi langganan tidak terputus.</p>
+  <div class="harga dua">
+    <div class="plan">
+      <span class="siapa">Percuma</span>
+      <span class="rm">RM0</span>
+      <p>Bab 1 dan 2 bagi setiap tingkatan. Sehingga 2 kelas (40 murid setiap kelas), termasuk rekod TP dan eksport PBD ke Excel.</p>
+    </div>
+    <div class="plan utama">
+      <span class="siapa">Premium — Fizik Tingkatan 4 dan 5</span>
+      <span class="rm">RM23 <small>/ tahun</small></span>
+      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM59</span>
+      <p>Akses kepada <b>9 bab</b> (486 soalan): Bab 3 hingga bab terakhir bagi Tingkatan 4 (4 bab) dan Tingkatan 5 (5 bab). Akaun Premium boleh mempunyai 5 kelas dengan 60 murid setiap kelas. Ciri lain sama seperti akaun percuma.</p>
+      <a class="btn utama langgan" href="index.html?cikgu&amp;naik=atas">Langgan RM23</a>
+      <span class="plan-bayar"><b>RM23 + RM1 caj FPX.</b> Bayaran balik penuh dalam 7 hari tanpa perlu memberi sebab. Log masuk atau daftar dahulu, kemudian bayar melalui FPX.</span>
+    </div>
+  </div>
+  <p class="harga-nota"><b>Kurang daripada RM2 sebulan</b>, iaitu kira-kira 15 sen bagi setiap murid untuk 150 murid. Mulai 1 Januari 2027, harga akan naik kepada RM59 setahun. Guru yang melanggan sebelum 31 Disember 2026 kekal membayar RM23 setiap tahun, selagi langganan tidak terputus. Setiap RM23 tambahan menambah 5 kelas dan boleh dibeli dalam akaun guru.</p>
+  <details class="lipat"><summary>Pakej Panitia Sekolah</summary><div class="panitia" id="panitia">
+  
+  <p class="narrow" style="margin-top:8px;color:var(--ink2)">Pakej untuk satu sekolah, meliputi Fizik Tingkatan 4 dan 5 selama setahun. Ketua panitia membeli pakej dalam akaun guru, kemudian memberi kod panitia kepada guru lain. Guru yang menyertai dengan kod itu mendapat Premium tanpa membayar sendiri. Semua guru dalam panitia berkongsi jumlah kelas yang sama.</p>
+  <div class="harga">
+    <div class="plan">
+      <span class="siapa">Panitia Kecil</span>
+      <span class="rm">RM95 <small>/ tahun</small></span>
+      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM248</span>
+      <ul><li>Semua bab Premium, <b>Tingkatan 4 dan 5</b></li><li>Sehingga <b>5 guru</b> Fizik di sekolah yang sama</li><li><b>25 kelas</b> dikongsi, 60 murid setiap kelas</li></ul>
+      <a class="btn utama langgan" href="index.html?cikgu=1">Beli dalam akaun guru</a>
+    </div>
+    <div class="plan utama">
+      <span class="siapa">Panitia Standard</span>
+      <span class="rm">RM167 <small>/ tahun</small></span>
+      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM446</span>
+      <ul><li>Semua bab Premium, <b>Tingkatan 4 dan 5</b></li><li>Sehingga <b>10 guru</b> Fizik di sekolah yang sama</li><li><b>50 kelas</b> dikongsi, 60 murid setiap kelas</li></ul>
+      <a class="btn utama langgan" href="index.html?cikgu=1">Beli dalam akaun guru</a>
+    </div>
+    <div class="plan">
+      <span class="siapa">Panitia Besar</span>
+      <span class="rm">RM293 <small>/ tahun</small></span>
+      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM779</span>
+      <ul><li>Semua bab Premium, <b>Tingkatan 4 dan 5</b></li><li>Sehingga <b>20 guru</b> Fizik di sekolah yang sama</li><li><b>100 kelas</b> dikongsi, 60 murid setiap kelas</li></ul>
+      <a class="btn utama langgan" href="index.html?cikgu=1">Beli dalam akaun guru</a>
+    </div>
+  </div>
+  <p class="harga-nota">Caj FPX RM1 ditambah pada setiap bayaran. Bayaran balik penuh dalam 7 hari tanpa perlu memberi sebab.</p>
+  </div></details>
+</div>
 
 <div class="wrap video-sec" id="video">
   <div class="video-kotak">
@@ -321,6 +385,7 @@ footer .ng-logo.gelap{display:none}
 })();
 </script>
 
+<div class="wrap lipat-luar"><details class="lipat"><summary>Cara ia berfungsi untuk murid dan guru</summary>
 <div class="wrap pillar-sec">
   <h2>Apa yang diperoleh murid dan guru</h2>
   <div class="pillars">
@@ -374,6 +439,7 @@ footer .ng-logo.gelap{display:none}
     </div>
   </div>
 </div>
+</details></div>
 
 <div class="wrap cerita-sec">
   <div class="cerita">
@@ -383,56 +449,6 @@ footer .ng-logo.gelap{display:none}
       <p>Setiap soalan ditulis mengikut Standard Pembelajaran DSKP KSSM Fizik Tingkatan 4 dan 5, dan cadangan TP mengikut deskriptor Standard Prestasi DSKP. Setiap bab mempunyai 54 soalan, dan sistem menyemak sendiri bahawa setiap soalan mempunyai tepat satu jawapan betul serta pilihan jawapan yang seimbang.</p>
       <p>Jika terdapat soalan atau fakta yang berbeza daripada buku teks, tekan butang "Beri maklum balas" dalam aplikasi. Kami akan menyemak dan membetulkannya.</p>
     </div>
-  </div>
-</div>
-
-<div class="wrap harga-sec" id="harga">
-  <h2>Harga</h2>
-  <p class="narrow" style="margin-top:10px;color:var(--ink2)">Cuba secara percuma. Bayar hanya apabila guru yakin produk ini berbaloi.</p>
-  <p class="perintis-jalur"><b>Harga <i>Early Bird</i> (untuk pelanggan awal) sehingga 31 Dis 2026.</b> Langgan sebelum tarikh ini dan harga RM23 dikunci setiap tahun, selagi langganan tidak terputus.</p>
-  <div class="harga dua">
-    <div class="plan">
-      <span class="siapa">Percuma</span>
-      <span class="rm">RM0</span>
-      <p>Bab 1 dan 2 bagi setiap tingkatan. Sehingga 2 kelas (40 murid setiap kelas), termasuk rekod TP dan eksport PBD ke Excel.</p>
-    </div>
-    <div class="plan utama">
-      <span class="siapa">Premium — Fizik Tingkatan 4 dan 5</span>
-      <span class="rm">RM23 <small>/ tahun</small></span>
-      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM59</span>
-      <p>Akses kepada <b>9 bab</b> (486 soalan): Bab 3 hingga bab terakhir bagi Tingkatan 4 (4 bab) dan Tingkatan 5 (5 bab). Akaun Premium boleh mempunyai 5 kelas dengan 60 murid setiap kelas. Ciri lain sama seperti akaun percuma.</p>
-      <a class="btn utama langgan" href="index.html?cikgu&amp;naik=atas">Langgan RM23</a>
-      <span class="plan-bayar"><b>RM23 + RM1 caj FPX.</b> Bayaran balik penuh dalam 7 hari tanpa perlu memberi sebab. Log masuk atau daftar dahulu, kemudian bayar melalui FPX.</span>
-    </div>
-  </div>
-  <p class="harga-nota"><b>Kurang daripada RM2 sebulan</b>, iaitu kira-kira 15 sen bagi setiap murid untuk 150 murid. Mulai 1 Januari 2027, harga akan naik kepada RM59 setahun. Guru yang melanggan sebelum 31 Disember 2026 kekal membayar RM23 setiap tahun, selagi langganan tidak terputus. Setiap RM23 tambahan menambah 5 kelas dan boleh dibeli dalam akaun guru.</p>
-  <div class="panitia" id="panitia">
-  <h3>Pakej Panitia Sekolah</h3>
-  <p class="narrow" style="margin-top:8px;color:var(--ink2)">Pakej untuk satu sekolah, meliputi Fizik Tingkatan 4 dan 5 selama setahun. Ketua panitia membeli pakej dalam akaun guru, kemudian memberi kod panitia kepada guru lain. Guru yang menyertai dengan kod itu mendapat Premium tanpa membayar sendiri. Semua guru dalam panitia berkongsi jumlah kelas yang sama.</p>
-  <div class="harga">
-    <div class="plan">
-      <span class="siapa">Panitia Kecil</span>
-      <span class="rm">RM95 <small>/ tahun</small></span>
-      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM248</span>
-      <ul><li>Semua bab Premium, <b>Tingkatan 4 dan 5</b></li><li>Sehingga <b>5 guru</b> Fizik di sekolah yang sama</li><li><b>25 kelas</b> dikongsi, 60 murid setiap kelas</li></ul>
-      <a class="btn utama langgan" href="index.html?cikgu=1">Beli dalam akaun guru</a>
-    </div>
-    <div class="plan utama">
-      <span class="siapa">Panitia Standard</span>
-      <span class="rm">RM167 <small>/ tahun</small></span>
-      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM446</span>
-      <ul><li>Semua bab Premium, <b>Tingkatan 4 dan 5</b></li><li>Sehingga <b>10 guru</b> Fizik di sekolah yang sama</li><li><b>50 kelas</b> dikongsi, 60 murid setiap kelas</li></ul>
-      <a class="btn utama langgan" href="index.html?cikgu=1">Beli dalam akaun guru</a>
-    </div>
-    <div class="plan">
-      <span class="siapa">Panitia Besar</span>
-      <span class="rm">RM293 <small>/ tahun</small></span>
-      <span class="perintis">Harga <i>Early Bird</i> sehingga 31 Dis 2026, kemudian RM779</span>
-      <ul><li>Semua bab Premium, <b>Tingkatan 4 dan 5</b></li><li>Sehingga <b>20 guru</b> Fizik di sekolah yang sama</li><li><b>100 kelas</b> dikongsi, 60 murid setiap kelas</li></ul>
-      <a class="btn utama langgan" href="index.html?cikgu=1">Beli dalam akaun guru</a>
-    </div>
-  </div>
-  <p class="harga-nota">Caj FPX RM1 ditambah pada setiap bayaran. Bayaran balik penuh dalam 7 hari tanpa perlu memberi sebab.</p>
   </div>
 </div>
 
@@ -523,6 +539,10 @@ var s=h[0],m=h[1];if(!s||!(s.bermain_semua>=1))return;
 var semua=s.bermain_semua+(m?m.semua:0),j24=s.bermain_24j+(m?m.j24:0);
 var f=function(n){return n.toLocaleString("ms-MY")};
 e.innerHTML="<div><b>"+f(semua)+"</b><span>murid sudah bermain sejak dilancarkan</span></div>"+(j24>=20?"<div><b>"+f(j24)+"</b><span>bermain dalam 24 jam lepas</span></div>":"");e.hidden=false})}catch(x){}})();
+</script>
+<script>
+/* Pautan terus (#panitia dan lain-lain) ke bahagian yang dilipat: buka dahulu, kemudian skrol. */
+(function(){function buka(){var e=location.hash&&document.getElementById(location.hash.slice(1)),d=e&&e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView();}}addEventListener("hashchange",buka);buka();})();
 </script>
 </body>
 </html>
