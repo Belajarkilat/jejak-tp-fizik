@@ -27,7 +27,7 @@
   var th=/[#&]kel_th=([^&]+)/.exec(location.hash);
   if(th&&window.CN_AWAN){
     tunggu("Membuka akaun keluarga...");
-    var ke=location.pathname+"?keluarga=1";
+    var ke=location.pathname+"?keluarga=1"+(/[?&]naik=keluarga/.test(location.search)?"&naik=keluarga":"");
     fetch(CN_AWAN.url+"/auth/v1/verify",{method:"POST",headers:{apikey:CN_AWAN.kunci,"Content-Type":"application/json"},
       body:JSON.stringify({type:"magiclink",token_hash:decodeURIComponent(th[1])})})
       .then(function(r){ return r.json(); })
@@ -75,7 +75,7 @@
     fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token},
       body:JSON.stringify({mod:"ibu",dari:INI,ke:ke})})
       .then(function(r){ return r.json(); })
-      .then(function(d){ location.href=(d&&d.th)?ASAL[ke]+"/?keluarga=1#kel_th="+encodeURIComponent(d.th):a.href; })
+      .then(function(d){ location.href=(d&&d.th)?ASAL[ke]+"/?keluarga=1"+(/naik=keluarga/.test(a.href)?"&naik=keluarga":"")+"#kel_th="+encodeURIComponent(d.th):a.href; })
       .catch(function(){ location.href=a.href; });
   },true);
 
