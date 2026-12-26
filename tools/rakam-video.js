@@ -84,7 +84,7 @@ const PASANG = `(() => {
   await p.click("#namaBebas"); await p.type("#namaBebas", "Aina", { delay: 160 }); await tunggu(500);
   await p.evaluate(() => { const b = document.querySelector('[data-ting="4"]'); if (b) b.click(); });
   await tunggu(700);
-  await p.click("text=Mula main"); await tunggu(2200);
+  await p.click("#murid .btn.penuh"); await tunggu(2200);
 
   /* 3. jawab soalan: pembantu */
   async function jawabSatu(jeda) {

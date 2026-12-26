@@ -17,7 +17,7 @@ const KELUAR = "../jejaktpfizik-skrin/";
   await p.goto("http://localhost:8833/index-uji.html?demo=murid", { waitUntil: "domcontentloaded" });
   await p.waitForTimeout(1500);
   await p.fill("#namaBebas", "Aina"); await p.evaluate(t=>{const x=document.querySelector(`[data-ting="${t}"]`);if(x)x.click();}, bab[1]);
-  await p.click("text=Mula main"); await p.waitForTimeout(900);
+  await p.click("#murid .btn.penuh"); await p.waitForTimeout(900);
   const sfx = (gelap ? "-gelap" : "");
   await p.screenshot({ path: KELUAR + bab + "-peta" + sfx + ".png", fullPage: false });
   const diambil = new Set();
