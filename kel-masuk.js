@@ -1,6 +1,6 @@
 /* Anak NaikGred: satu akaun dan satu pautan anak untuk ketujuh-tujuh subjek (7 Dis 2026).
    Fail ini SAMA dalam 7 repo (cikgunani, jejaktpmath, jejaksejarah, jejakenglish,
-   jejaktpkimia, jejaktpfizik, jejaktpbiologi). Ubah di cikgunani dahulu, kemudian salin.
+   jejaktpkimia, jejaktpfizik, jejaktpbiologi, jejaktpgeografi). Ubah di cikgunani dahulu, kemudian salin.
 
    1. #kel_th=...      ibu bapa datang dari subjek lain: tukar kepada sesi, terus masuk paparan ibu bapa.
    2. ?kel=KOD&m=&p=   pautan anak (satu untuk semua subjek): cari kod kelas subjek ini, terus ke peta.
@@ -9,9 +9,9 @@
    Fungsi pelayan: kel-masuk (projek Sains cqokow). */
 (function(){
   var ASAL={lo:"https://jejaktpsains.naikgred.com",jm:"https://jejaktpmath.naikgred.com",js:"https://jejaktpsejarah.naikgred.com",
-    je:"https://jejaktpenglish.naikgred.com",jk:"https://jejaktpkimia.naikgred.com",jf:"https://jejaktpfizik.naikgred.com",jb:"https://jejaktpbiologi.naikgred.com"};
-  var NAMA={lo:"Sains",jm:"Matematik",js:"Sejarah",je:"English",jk:"Kimia",jf:"Fizik",jb:"Biologi"};
-  var URUT=["lo","jm","js","je","jk","jf","jb"];
+    je:"https://jejaktpenglish.naikgred.com",jk:"https://jejaktpkimia.naikgred.com",jf:"https://jejaktpfizik.naikgred.com",jb:"https://jejaktpbiologi.naikgred.com",jg:"https://jejaktpgeografi.naikgred.com"};
+  var NAMA={lo:"Sains",jm:"Matematik",js:"Sejarah",je:"English",jk:"Kimia",jf:"Fizik",jb:"Biologi",jg:"Geografi"};
+  var URUT=["lo","jm","js","je","jk","jf","jb","jg"];
   var FN="https://cqokowzzgseuvhcgpktj.supabase.co/functions/v1/kel-masuk";
   function appDari(host){ for(var a in ASAL) if(ASAL[a].indexOf("//"+host)>0) return a; return null; }
   var INI=appDari(location.hostname);

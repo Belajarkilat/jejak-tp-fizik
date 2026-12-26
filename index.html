@@ -1157,7 +1157,7 @@ input.kodkelas::placeholder{opacity:.45}
 <script src="muzik.js?v=2"></script>
 <script src="akses.js?v=1"></script>
 <script src="konfig.js?v=20260927"></script>
-<script src="kel-masuk.js?v=3"></script>
+<script src="kel-masuk.js?v=4"></script>
 
 <div id="flash" aria-hidden="true"></div>
 
@@ -1270,7 +1270,7 @@ function helaiKunci(b){
   var isi='<div class="kotak" role="dialog" aria-modal="true" aria-labelledby="hkT"><h2 id="hkT">'+esc(b.tajuk)+' masih berkunci</h2><p>Bab 1 dan 2 percuma. Bab ini perlu langganan.</p>';
   if(kelas) isi+='<p><b>Beritahu cikgu awak.</b> Bila cikgu langgan, semua bab terbuka untuk satu kelas.</p>';
   else{
-    isi+='<a class="btn penuh" href="https://naikgred.com/anak/papan/?'+(kel?"":"daftar=1&")+'langgan=1">Ibu bapa: '+hK+' setahun</a><small>5 anak, 7 subjek, semua bab</small>';
+    isi+='<a class="btn penuh" href="https://naikgred.com/anak/papan/?'+(kel?"":"daftar=1&")+'langgan=1">Ibu bapa: '+hK+' setahun</a><small>5 anak, 8 subjek, semua bab</small>';
     if(!kel) isi+='<a class="btn ghost penuh" href="?cikgu&naik='+(atas?"atas":"rendah")+'">Guru: '+hG+' setahun</a><small>Fizik Tingkatan '+(atas?"4–5":"1–3")+', 5 kelas</small>';
     isi+='<small>Bayaran balik penuh dalam 7 hari.</small>';
   }
@@ -4034,7 +4034,7 @@ function kadNilai(){
   ["Cadangan TP setiap murid, cikgu yang tentukan TP akhir",
    "Grid diagnostik: soalan yang paling ramai murid gagal",
    "Ulasan PBD sedia untuk disalin ke SPPB",
-   "13 bab Fizik Tingkatan 4 dan 5 (Bab 1-2 setiap tingkatan percuma; Premium Fizik pada harga Early Bird RM23/tahun hingga 31 Dis 2026)",
+   "13 bab Fizik Tingkatan 4 dan 5 (Bab 1-2 setiap tingkatan percuma; Premium Fizik "+hargaKini("harga Early Bird RM23/tahun hingga 31 Dis 2026","RM59/tahun")+")",
    "Murid log masuk dengan kod kelas dan PIN, tidak perlu akaun murid"
   ].forEach(function(t){ ul.appendChild(el("li",null,esc(t))); });
   bd.appendChild(ul);
@@ -4244,14 +4244,14 @@ function mainMingguIni(kelas,no){
    resit disemak. Lihat jejak-tp-admin/premium.js. */
 function bukaWaNaikTaraf(kod){
   var mesej="Salam, saya "+(PROFIL&&PROFIL.nama||"cikgu")+(PROFIL&&PROFIL.sekolah?" dari "+PROFIL.sekolah:"")+
-    ". Saya ingin naik taraf akaun Jejak TP Fizik saya ke Premium "+kod+" (harga Early Bird RM23/tahun)."+
+    ". Saya ingin naik taraf akaun Jejak TP Fizik saya ke Premium "+kod+" ("+hargaKini("harga Early Bird RM23","RM59")+"/tahun)."+
     (SESI&&SESI.user&&SESI.user.email?"\n\nE-mel akaun saya: "+SESI.user.email:"");
   window.open("https://wa.me/60193686146?text="+encodeURIComponent(mesej),"_blank");
 }
 /* FPX bermasalah (bank gagal, tiada perbankan dalam talian): guru/ibu bapa
    WhatsApp nombor sokongan, dihantar DuitNow QR atau bayar TNG, kemudian
    Premium dibuka secara manual (jejak-tp-admin). Tiada caj FPX RM1. */
-var LABEL_BAYAR={rendah:"Premium Fizik (Tingkatan 4–5) RM23",atas:"Premium Fizik (Tingkatan 4–5) RM23",kelas:"Tambah 5 kelas RM23",keluarga:"Anak NaikGred Keluarga RM32",panitia:"Pakej Panitia Sekolah"};
+var LABEL_BAYAR={rendah:"Premium Fizik (Tingkatan 4–5) "+hargaKini("RM23","RM59"),atas:"Premium Fizik (Tingkatan 4–5) "+hargaKini("RM23","RM59"),kelas:"Tambah 5 kelas RM23",keluarga:"Anak NaikGred Keluarga "+hargaKini("RM32","RM59"),panitia:"Pakej Panitia Sekolah"};
 function bukaWaBayarManual(peringkat){
   var kel=peringkat==="keluarga";
   var mesej="Salam, saya "+(PROFIL&&PROFIL.nama||(kel?"ibu bapa":"cikgu"))+(!kel&&PROFIL&&PROFIL.sekolah?" dari "+PROFIL.sekolah:"")+
@@ -4318,7 +4318,7 @@ function NGPiksel(peringkat,bil){
     s.src="https://naikgred.com/aset/piksel.js"; s.async=true;
     s.onload=function(){
       if(!window.fbq) return;
-      var p=peringkat||"", nilai=p==="keluarga"?32:/^panitia/.test(p)?0:23;
+      var p=peringkat||"", nilai=p==="keluarga"?hargaKini(32,59):/^panitia/.test(p)?0:p==="kelas"?23:hargaKini(23,59);
       fbq("track","Purchase",{value:nilai,currency:"MYR",content_name:p||"guru"},{eventID:bil||undefined});
     };
     document.head.appendChild(s);
@@ -4404,7 +4404,7 @@ function barisPremium(nama, kod, aktif, tamat){
   }
   kiri.appendChild(el("span","status","\u{1F512} Percuma — Bab 1 dan 2"));
   d.appendChild(kiri);
-  var bw=el("button","btn teal sm"); bw.type="button"; bw.textContent="Naik taraf RM23/tahun \u{1F525}";
+  var bw=el("button","btn teal sm"); bw.type="button"; bw.textContent="Naik taraf "+hargaKini("RM23","RM59")+"/tahun";
   if(bayarOnline()){
     var kanan=el("div","bayar-pilih");
     bw.onclick=function(){ naikTarafOnline(/Rendah/.test(kod)?"rendah":"atas",bw); };
@@ -4505,7 +4505,7 @@ function kadPremium(){
   var p=el("div","panel kadpremium"), bd=el("div","panel-bd"); p.appendChild(bd);
   bd.appendChild(el("h3",null,"Premium"));
   if(BAYAR_MESEJ) bd.appendChild(mesejBayar());
-  bd.appendChild(el("p","note","Harga Early Bird RM23/tahun hingga 31 Dis 2026, dikunci setiap tahun selagi langganan tidak terputus. Mulai 1 Jan 2027: RM59. Satu langganan membuka semua bab Fizik Tingkatan 4 dan 5."));
+  bd.appendChild(el("p","note",hargaKini("Harga Early Bird RM23/tahun hingga 31 Dis 2026, dikunci setiap tahun selagi langganan tidak terputus. Mulai 1 Jan 2027: RM59.","RM59 setahun. Langganan Early Bird kekal RM23 setahun selagi tidak terputus.")+" Satu langganan membuka semua bab Fizik Tingkatan 4 dan 5."));
   bd.appendChild(barisPremium("Fizik · Tingkatan 4–5","Menengah Atas",PROFIL.premiumAtas,PROFIL.premiumAtasTamat));
   bd.appendChild(kadKelas5());
   var w=el("div"); w.appendChild(p); w.appendChild(kadPanitia());
@@ -4688,7 +4688,7 @@ function kadLangganKeluarga(){
   var awal=Date.now()<new Date("2027-01-01T00:00:00+08:00").getTime();
   bd.appendChild(el("h3",null,"Buka semua bab"));
   bd.appendChild(el("p","note","Akaun percuma: seorang anak, Bab 1 dan 2 setiap tingkatan. "+(awal?"Harga <i>Early Bird</i> RM32 setahun sehingga 31 Dis 2026, dikunci setiap tahun selagi langganan tidak terputus. Mulai 1 Januari 2027, harga biasa RM59 setahun. ":"RM59 setahun. ")+
-    "Satu langganan keluarga membuka <b>Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi</b> untuk sehingga 5 anak. Tekan butang di bawah untuk membayar di Anak NaikGred Sains, tanpa log masuk semula."));
+    "Satu langganan keluarga membuka <b>Sains, Matematik, Sejarah, English, Kimia, Fizik, Biologi dan Geografi</b> untuk sehingga 5 anak. Tekan butang di bawah untuk membayar di Anak NaikGred Sains, tanpa log masuk semula."));
   var a=el("div","actions");
   var b=el("a","btn"); b.href="https://jejaktpsains.naikgred.com/?keluarga=1&naik=keluarga"; b.setAttribute("data-kel","1"); b.textContent=awal?"Langgan RM32 setahun":"Langgan RM59 setahun";
   a.appendChild(b); bd.appendChild(a);
@@ -4698,7 +4698,7 @@ function kadLangganKeluarga(){
 function pilihSubjekKeluarga(){
   var SUB=[["lo","Sains","https://jejaktpsains.naikgred.com/?keluarga=1"],["jm","Matematik","https://jejaktpmath.naikgred.com/?keluarga=1"],
            ["js","Sejarah","https://jejaktpsejarah.naikgred.com/?keluarga=1"],["je","English","https://jejaktpenglish.naikgred.com/?keluarga=1"],
-           ["jk","Kimia","https://jejaktpkimia.naikgred.com/?keluarga=1"],["jf","Fizik","https://jejaktpfizik.naikgred.com/?keluarga=1"],["jb","Biologi","https://jejaktpbiologi.naikgred.com/?keluarga=1"]];
+           ["jk","Kimia","https://jejaktpkimia.naikgred.com/?keluarga=1"],["jf","Fizik","https://jejaktpfizik.naikgred.com/?keluarga=1"],["jb","Biologi","https://jejaktpbiologi.naikgred.com/?keluarga=1"],["jg","Geografi","https://jejaktpgeografi.naikgred.com/?keluarga=1"]];
   var w=el("div","kel-subjek"), n=el("nav"); n.setAttribute("aria-label","Pilih subjek");
   SUB.forEach(function(x){
     var a=el("a",x[0]===APP_KEL?"aktif":null); a.textContent=x[1];
@@ -4706,7 +4706,7 @@ function pilihSubjekKeluarga(){
     n.appendChild(a);
   });
   w.appendChild(n);
-  w.appendChild(el("p","note","Satu akaun untuk ketujuh-tujuh subjek. Tekan subjek untuk melihat kemajuan anak dalam subjek itu, tanpa log masuk semula. Anak yang ditambah di sini muncul dalam semua subjek."));
+  w.appendChild(el("p","note","Satu akaun untuk kelapan-lapan subjek. Tekan subjek untuk melihat kemajuan anak dalam subjek itu, tanpa log masuk semula. Anak yang ditambah di sini muncul dalam semua subjek."));
   return w;
 }
 function paneKeluarga(ak){
@@ -4988,7 +4988,7 @@ function pilihBabGuru(p){
   p.appendChild(w);
   if(ada_terkunci&&!premium&&untukKeluarga()) p.appendChild(el("span","note akan-datang-guru","\u{1F512} Akaun percuma membuka Bab 1 dan 2. Langgan Anak NaikGred untuk membuka semua bab."));
   else if(ada_terkunci&&!premium) p.appendChild(el("span","note akan-datang-guru",
-    "\u{1F512} Bab premium dikunci. Naik taraf pada harga Early Bird RM23/tahun (hingga 31 Dis) untuk buka semua bab "+(tingKini<=3?"Menengah Rendah (T1-3)":"Menengah Atas (T4-5)")+"."));
+    "\u{1F512} Bab premium dikunci. Naik taraf "+hargaKini("pada harga Early Bird RM23/tahun (hingga 31 Dis)","dengan RM59/tahun")+" untuk buka semua bab "+(tingKini<=3?"Menengah Rendah (T1-3)":"Menengah Atas (T4-5)")+"."));
 }
 
 /* ---------------- Satu kelas ---------------- */
@@ -5003,7 +5003,7 @@ function renderKelasGuru(){
   var dj=$("demoJalur"); dj.innerHTML=""; dj.classList.toggle("hidden",!k.contoh);
   if(k.contoh){
     dj.appendChild(el("p",null,"Kelas contoh dengan 6 murid rekaan. Beginilah rupa keputusan apabila murid cikgu menjawab."));
-    dj.appendChild(el("p","note","Bab 1-2 percuma. Harga Early Bird RM23/tahun hingga 31 Dis 2026 untuk buka semua bab Fizik Tingkatan 4 dan 5. "+
+    dj.appendChild(el("p","note","Bab 1-2 percuma. "+hargaKini("Harga Early Bird RM23/tahun hingga 31 Dis 2026","RM59/tahun")+" untuk buka semua bab Fizik Tingkatan 4 dan 5. "+
       '<a href="terma.html">Lihat terma dan harga</a>'));
     var bm=el("button","btn ghost sm"); bm.type="button"; bm.textContent="Cuba sebagai murid"; bm.onclick=cubaSebagaiMurid;
     dj.appendChild(bm);
