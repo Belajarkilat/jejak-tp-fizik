@@ -1132,6 +1132,9 @@ input.kodkelas::placeholder{opacity:.45}
 .helai-kunci .pautan{min-height:44px}
 @media (min-width:700px){.helai-kunci{place-items:center}}
 @media (max-width:600px){.guru-lungsur label{flex-basis:100%}td input[type=text]{field-sizing:content;min-width:120px;max-width:240px}}
+.btn.google{color:var(--ink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #murid .pautan{color:var(--jenama-teks)}}
+:root[data-theme="dark"] #murid .pautan{color:var(--jenama-teks)}
 </style>
 </head>
 <body class="zon-murid">
@@ -1256,6 +1259,9 @@ Object.keys(JUMLAH_BAB).forEach(function(t){
 /* Akaun keluarga percuma (14 Okt 2026): Bab 1 sahaja. 26 Dis 2026: Bab 1-2, sama dengan guru. */
 function keluargaKini(){ return !!((KM&&KM.keluarga)||(PROFIL&&PROFIL.keluarga)); }
 /* Bab berkunci: tunjuk siapa boleh buka dan harganya, bukan sekadar "minta cikgu". */
+/* Main bebas dan akaun keluarga tiada guru yang membaca jawapan bertulis. */
+function tiadaCikgu(){ return !!S.latihan||keluargaKini(); }
+function babLepas(){ var s=senaraiBab(true).filter(function(b){ return tingkatanBab(b.id)===tingkatanBab(BAB_ID); }), i=s.map(function(b){ return b.id; }).indexOf(BAB_ID); return i>=0?s[i+1]||null:null; }
 function helaiKunci(b){
   var lama=document.getElementById("helaiKunci"); if(lama) lama.remove();
   var kelas=!!(KM&&!KM.keluarga&&!S.latihan), kel=keluargaKini(), atas=tingkatanBab(b.id)>3;
@@ -2797,7 +2803,7 @@ function renderPeta(){
 
   if(tunggu){
     var nt=el("div","fb ok");
-    nt.innerHTML='<span class="emo" aria-hidden="true">✉️</span><div><b>Tugasan dihantar</b>Cikgu akan membaca cadangan reka cipta awak dan memutuskan hentian 6.</div>';
+    nt.innerHTML='<span class="emo" aria-hidden="true">✉️</span><div><b>Tugasan dihantar</b>Cikgu akan membaca jawapan bertulis awak dan memutuskan hentian 6.</div>';
     st.appendChild(nt);
   }
 
@@ -3101,14 +3107,14 @@ function renderSoalan(){
   }
   else if(q.j==="buka"){
     var ta=el("textarea","free");ta.id="jwpBuka";ta.setAttribute("data-f","buka");
-    ta.placeholder="Tulis cadangan reka cipta awak di sini...";
+    ta.placeholder="Tulis jawapan awak di sini...";
     ta.value=S.pilihan||"";
     ta.disabled=S.disemak;
     var kira=el("p","qnote","");
     function kemasKira(){
       var n=(ta.value||"").trim().length;
       kira.textContent = n>=MIN_HANTAR
-        ? ("Panjang cukup untuk dihantar. "+n+" aksara. Cikgu yang akan menilai isinya, bukan panjangnya.")
+        ? ("Panjang cukup untuk dihantar. "+n+" aksara."+(tiadaCikgu()?"":" Cikgu yang akan menilai isinya, bukan panjangnya."))
         : ("Tulis sekurang-kurangnya "+MIN_HANTAR+" aksara sebelum boleh hantar. Setakat ini "+n+".");
       kira.className="qnote"+(n>=MIN_HANTAR?" cukup":"");
     }
@@ -3156,7 +3162,7 @@ function renderSoalan(){
 
   if(!S.disemak){
     var bs=el("button","btn");bs.id="btnSemak";bs.setAttribute("data-f","aksi");
-    bs.textContent=(q.j==="buka")?"Hantar kepada cikgu":"Semak jawapan";
+    bs.textContent=(q.j==="buka")?(tiadaCikgu()?"Selesai":"Hantar kepada cikgu"):"Semak jawapan";
     bs.disabled=!adaJawapan(q);
     bs.onclick=function(){semak(false);};
     act.appendChild(bs);
@@ -3207,10 +3213,10 @@ function hasilAras(){
 
   if(terbukaTP6){
     b.appendChild(el("div","badbig",S.bosHantar?"✉️":"\u{1F4DD}"));
-    b.appendChild(el("h2",null,S.bosHantar?"Tugasan dihantar!":"Hentian akhir belum selesai"));
+    b.appendChild(el("h2",null,S.bosHantar?(tiadaCikgu()?"Tugasan siap!":"Tugasan dihantar!"):"Hentian akhir belum selesai"));
     b.appendChild(el("p",null,S.bosHantar
-      ? ("Awak betul "+S.betulBiasa+" daripada "+S.jumlahBiasa+" soalan pilihan, dan cadangan reka cipta awak sudah sampai kepada cikgu. Cikgu yang akan memutuskan hentian ini.")
-      : ("Awak betul "+S.betulBiasa+" daripada "+S.jumlahBiasa+". Hantar tugasan reka cipta supaya cikgu boleh menilai hentian ini.")));
+      ? ("Awak betul "+S.betulBiasa+" daripada "+S.jumlahBiasa+" soalan pilihan. "+(tiadaCikgu()?"Jawapan bertulis tidak dihantar kepada sesiapa di sini. Tunjuk kepada cikgu atau ibu bapa untuk disemak.":"Jawapan bertulis awak sudah sampai kepada cikgu. Cikgu yang akan memutuskan hentian ini."))
+      : ("Awak betul "+S.betulBiasa+" daripada "+S.jumlahBiasa+". "+(tiadaCikgu()?"Siapkan jawapan bertulis untuk menamatkan hentian ini.":"Hantar jawapan bertulis supaya cikgu boleh menilai hentian ini."))));
   } else {
     var bn=el("div","bintang"); bn.setAttribute("role","img"); bn.setAttribute("aria-label",bintang+" daripada 3 bintang");
     for(var i=1;i<=3;i++) bn.appendChild(el("span",i<=bintang?"on":"","⭐"));
@@ -3230,7 +3236,13 @@ function hasilAras(){
     b1.onclick=function(){mulaAras(a.n+1);};
     act.appendChild(b1);
   }
-  var b2=el("button","btn"+(lulus&&a.n<6?" ghost":""));b2.textContent=lulus?"Ulang":"Cuba lagi";
+  var bs2=(a.n===6&&(lulus||(terbukaTP6&&S.bosHantar)))?babLepas():null;
+  if(bs2){
+    var bl=el("button","btn hijau"); bl.textContent="Bab seterusnya"; bl.setAttribute("data-f","aksi");
+    bl.onclick=function(){ if(!bebasBab(bs2.id)&&!premiumAktif(tingkatanBab(bs2.id))) helaiKunci(bs2); else { tukarBab(bs2.id); window.scrollTo({top:0}); } };
+    act.appendChild(bl);
+  }
+  var b2=el("button","btn"+((lulus&&a.n<6)||bs2?" ghost":""));b2.textContent=lulus?"Ulang":"Cuba lagi";
   if(!(lulus&&a.n<6)) b2.setAttribute("data-f","aksi");
   b2.onclick=function(){mulaAras(a.n);};
   act.appendChild(b2);
